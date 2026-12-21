@@ -50,7 +50,7 @@ _deps
 
 ### CMake Patch ###
 CMakeUserPresets.json
-
+.cache/
 # External projects
 *-prefix/
 

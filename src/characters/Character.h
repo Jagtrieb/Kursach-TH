@@ -1,7 +1,8 @@
 #pragma once
 
+#include "IHittable.h"
 #include "raylib.h"
-#include "../IDamageable.h"
+#include "../IHittable.h"
 
 
 //##################### CHARACTER ##########################
@@ -49,7 +50,7 @@ class Player: public Character{
 };
 
 //##################### ENEMY ##########################
-class Enemy: public Character, public IDamageable{
+class Enemy: public Character, public IHittable{
     protected:
         int max_hp = 1;
         int hp = 1;
@@ -60,6 +61,6 @@ class Enemy: public Character, public IDamageable{
         int GetHP() const;
         void SetMaxHP(int NewMaxHP);
         int GetMaxHP() const;
-        void TakeDamage(int amount) override;
+        void BeingHit() override;
         bool IsAlive() const;
 };

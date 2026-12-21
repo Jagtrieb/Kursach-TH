@@ -43,6 +43,7 @@ class Figure:public Point{
     public:
     Figure(Vector2 InitPosition, Style InitStyle = {});
     ~Figure();
+    void SetStyle(Style NewStyle);
     void EnableFill();
     void DisableFill();
     int GetBrushWidth() const;

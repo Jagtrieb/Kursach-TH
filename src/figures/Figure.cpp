@@ -55,6 +55,11 @@ Figure::Figure(Vector2 InitPosition, Style InitStyle) :
 
 Figure::~Figure(){}
 
+void Figure::SetStyle(Style NewStyle){
+    style = NewStyle;
+    SetBrushWidth(NewStyle.brush_thickness);
+}
+
 void Figure::ChangeColor(Color NewColor){
     style.color = NewColor;
 }

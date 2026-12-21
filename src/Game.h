@@ -4,7 +4,7 @@
 // #include "figures/Clock.h"
 // #include <vector>
 
-class Projectile{};
+class Projectile;
 class Bonus{};
 
 struct GameTextures{
