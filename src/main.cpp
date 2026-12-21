@@ -6,18 +6,18 @@ int main() {
     constexpr int screenHeight = 600;
     InitWindow(screenWidth, screenHeight, "Clock");
     SetTargetFPS(60);
+    {
+        Game game_cycle({0, 0, 500, 600}, {200, 530});
 
-    Game game_cycle({0, 0, 800, 600}, {400, 530});
+        while (!WindowShouldClose()) {
+            const float dt = GetFrameTime();
+            game_cycle.Update(dt);
 
-    while (!WindowShouldClose()) {
-        const float dt = GetFrameTime();
-        game_cycle.Update(dt);
-
-        BeginDrawing();
-        ClearBackground(BLACK);
-        game_cycle.Draw();
-        EndDrawing();
+            BeginDrawing();
+            ClearBackground(BLACK);
+            game_cycle.Draw();
+            EndDrawing();
+        }
     }
-
     CloseWindow();
 }

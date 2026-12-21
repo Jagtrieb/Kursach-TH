@@ -1,6 +1,7 @@
 #include "Game.h"
 #include "characters/Character.h"
 #include "raylib.h"
+#include <algorithm>
 
 constexpr float angle_table[3][3]= {
     {135.0f, 90.0f, 45.0f},
@@ -10,7 +11,7 @@ constexpr float angle_table[3][3]= {
 
 
 void GameTextures::Load(){
-    player = LoadTexture("../assets/textures/Placeholder.png");
+    player = LoadTexture("../assets/textures/player-72.png");
 }
 
 void GameTextures::UnLoad(){
@@ -19,7 +20,8 @@ void GameTextures::UnLoad(){
 
 //################################ GAME ################################
 
-Game::Game(Rectangle InitBorder, Vector2 InitStartPoint):player(InitStartPoint){
+Game::Game(Rectangle InitBorder, Vector2 InitStartPoint):player(InitStartPoint),
+    game_border(InitBorder), start_point(InitStartPoint){
     textures.Load();
     player.SetSprite(textures.player);
 }
@@ -39,12 +41,20 @@ void Game::HandleInput(float dt){
     float direction = angle_table[vertical_direction][horizontal_direction];
     if (direction != -1.0f){
         player.Move(direction, dt);
+        ClampPlayerPosition();
     }
 
     //
     if (IsKeyDown(KEY_Z)){
         //player.shoot.
     }
+}
+
+void Game::ClampPlayerPosition(){
+    Vector2 player_pos = player.GetPosition();
+    player_pos.x = std::clamp(player_pos.x, game_border.x, game_border.x + game_border.width);
+    player_pos.y = std::clamp(player_pos.y, game_border.y, game_border.y + game_border.height);
+    player.SetPosition(player_pos);
 }
 
 void Game::Update(float dt){

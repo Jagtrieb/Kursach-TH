@@ -1,8 +1,8 @@
 #pragma once
 #include "raylib.h"
 #include "characters/Character.h"
-#include "figures/Clock.h"
-#include <vector>
+// #include "figures/Clock.h"
+// #include <vector>
 
 class Projectile{};
 class Bonus{};
@@ -28,6 +28,7 @@ class Game{
         float minutes = 0;
 
         void HandleInput(float dt);
+        void ClampPlayerPosition();
     public:
         Game(Rectangle InitBorder, Vector2 InitStartPoint);
         ~Game();
