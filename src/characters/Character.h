@@ -14,14 +14,16 @@ class Character{
     public:
         Character(Vector2 InitPosition);
         virtual ~Character();
-        void Move(Vector2 ds);
+        void Move(float direction, float dt);
         void SetPosition(Vector2 NewPosition);
         Vector2 GetPosition() const;
         void SetSpeed(float NewSpeed);
         virtual float GetSpeed() const;
         void SetHitboxR(float NewRadius);
         float GetHitboxR() const;
-        virtual void Draw() = 0;
+        void SetSprite(Texture2D NewSprite);
+        virtual void Draw();
+        virtual void Update(float dt) = 0;
 };
 
 //##################### PLAYER ##########################
@@ -43,7 +45,7 @@ class Player: public Character{
         float GetSpeed() const override;
         void Focus();
         void UnFocus();
-        void Draw() override;
+        void Update(float dt) override;
 };
 
 //##################### ENEMY ##########################

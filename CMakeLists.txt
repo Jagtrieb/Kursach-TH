@@ -8,6 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(raylib CONFIG REQUIRED)
 
 add_library(game_core STATIC
+    src/Game.cpp
     src/characters/Character.cpp
     src/figures/Figure.cpp
     src/figures/Clock.cpp
@@ -19,8 +20,5 @@ target_include_directories(game_core PUBLIC
 )
 target_link_libraries(game_core PUBLIC raylib)
 
-add_executable(game
-    src/main.cpp
-    src/FallingObject.cpp
-)
+add_executable(game src/main.cpp)
 target_link_libraries(game PRIVATE game_core)

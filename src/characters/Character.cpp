@@ -1,13 +1,18 @@
 #include "Character.h"
 #include "raylib.h"
+#include <cmath>
 
 //##################### CHARACTER ##########################
 Character::Character(Vector2 InitPosition): position(InitPosition){}
 Character::~Character(){}
 
-void Character::Move(Vector2 ds){
-    position.x += ds.x;
-    position.y += ds.y;
+void Character::Move(float direction, float dt){
+    float rad_direction = direction * DEG2RAD;
+    float speed = GetSpeed();
+    float dx = speed * cos(rad_direction) * dt;
+    float dy = -1 * speed * sin(rad_direction) * dt;
+    position.x += dx;
+    position.y += dy;
 }
 void Character::SetPosition(Vector2 NewPosition){
     position = NewPosition;
@@ -23,6 +28,15 @@ void Character::SetHitboxR(float NewRadius){
     hitbox_radius = NewRadius;
 }
 float Character::GetHitboxR()const{return hitbox_radius;}
+
+void Character::SetSprite(Texture2D NewSprite){sprite = NewSprite;}
+
+void Character::Draw(){
+    Rectangle src = {0.0f, 0.0f, (float)sprite.width, (float)sprite.height};
+    Rectangle dest = {position.x, position.y, (float)sprite.width, (float)sprite.height};
+    Vector2 origin = {dest.width / 2, dest.height / 2};
+    DrawTexturePro(sprite, src, dest, origin, 0.0f, WHITE);
+}
 
 //##################### PLAYER ##########################
 Player::Player(Vector2 InitPosition):Character(InitPosition){}
@@ -43,7 +57,9 @@ float Player::GetSpeed() const {
 void Player::Focus(){is_focused = true;}
 void Player::UnFocus(){is_focused = false;}
 
-void Player::Draw(){}
+void Player::Update(float dt){
+
+}
 
 //##################### ENEMY ##########################
 Enemy::Enemy(Vector2 InitPosition, int InitMaxHP):
