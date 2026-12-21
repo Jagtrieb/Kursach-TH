@@ -25,6 +25,7 @@ class Projectile{
         void onHit(IHittable& obj);
         virtual void Move(float dt);
         virtual void Draw() = 0;
+        virtual void Update(float dt) = 0;
 };
 
 class RoundBullet: public Projectile{
@@ -33,4 +34,5 @@ class RoundBullet: public Projectile{
     public:
         RoundBullet(Vector2 InitPosition, float InitDirection = 0.0f, Style InitStyle = {});
         void Draw() override;
+        void Update(float dt) override;
 };

@@ -36,6 +36,10 @@ void Projectile::Move(float dt){
 RoundBullet::RoundBullet(Vector2 InitPosition, float InitDirection, Style InitStyle):
     Projectile(InitPosition, InitDirection, InitStyle), body(InitPosition, size, style){}
 
+void RoundBullet::Update(float dt){
+    Move(dt);
+}
+
 void RoundBullet::Draw(){
     body.MoveTo(position);
     body.Resize(size);

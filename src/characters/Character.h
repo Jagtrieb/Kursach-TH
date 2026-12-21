@@ -34,7 +34,8 @@ class Player: public Character{
         float focus_speed = 100.0f;
         bool is_focused = false;
         float invuln_time = 1.0f;
-        float shot_interval = 0.05f;
+        float shot_interval = 0.1f;
+        float reload_counter = 0.0f;
     public:
         Player(Vector2 InitPosition);
         ~Player();
@@ -44,6 +45,7 @@ class Player: public Character{
         void SetFocusSpeed(float NewFSpeed);
         float GetFocusSpeed() const;
         float GetSpeed() const override;
+        bool TryShoot();
         void Focus();
         void UnFocus();
         void Update(float dt) override;

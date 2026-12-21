@@ -7,7 +7,7 @@ int main() {
     InitWindow(screenWidth, screenHeight, "Clock");
     SetTargetFPS(60);
     {
-        Game game_cycle({0, 0, 500, 600}, {200, 530});
+        Game game_cycle({0, 300, 500, 500}, {200, 530});
 
         while (!WindowShouldClose()) {
             const float dt = GetFrameTime();

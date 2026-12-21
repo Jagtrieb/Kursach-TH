@@ -1,7 +1,9 @@
 #include "Game.h"
 #include "characters/Character.h"
+#include "projectiles/projectile.h"
 #include "raylib.h"
 #include <algorithm>
+#include <memory>
 
 constexpr float angle_table[3][3]= {
     {135.0f, 90.0f, 45.0f},
@@ -45,8 +47,9 @@ void Game::HandleInput(float dt){
     }
 
     //
-    if (IsKeyDown(KEY_Z)){
-        //player.shoot.
+    if (IsKeyDown(KEY_Z) && player.TryShoot()){
+        Vector2 player_pos = player.GetPosition();
+        player_projectiles.push_back(std::make_unique<RoundBullet>(player_pos, 90.0f));
     }
 }
 
@@ -57,10 +60,32 @@ void Game::ClampPlayerPosition(){
     player.SetPosition(player_pos);
 }
 
+
+
+void Game::DeleteOutOfBorderProjectiles(){
+    auto delete_if = [this](const std::unique_ptr<Projectile>& proj){
+        Vector2 pos = proj->GetPosition();
+        if (pos.x < game_border.x - border_gap || pos.x > game_border.x + game_border.width + border_gap 
+            || pos.y < game_border.y - border_gap || pos.y > game_border.y + game_border.height + border_gap){
+                return true;
+            }
+        return false;
+    };
+    std::erase_if(player_projectiles, delete_if);
+}
+
 void Game::Update(float dt){
     HandleInput(dt);
+    player.Update(dt);
+    for (std::unique_ptr<Projectile>& proj : player_projectiles){
+        proj->Update(dt);
+    }
+    DeleteOutOfBorderProjectiles();
 }
 
 void Game::Draw(){
     player.Draw();
+    for (std::unique_ptr<Projectile>& proj : player_projectiles){
+        proj->Draw();
+    }
 }

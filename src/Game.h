@@ -1,10 +1,11 @@
 #pragma once
 #include "raylib.h"
 #include "characters/Character.h"
+#include "projectiles/projectile.h"
 // #include "figures/Clock.h"
-// #include <vector>
+#include <memory>
+#include <vector>
 
-class Projectile;
 class Bonus{};
 
 struct GameTextures{
@@ -21,14 +22,16 @@ class Game{
         //Clock clock;
         Player player;
         //std::vector<Enemy*> enemies;
-        //std::vector<Projectile*> projectiles;
+        std::vector<std::unique_ptr<Projectile>> player_projectiles;
         //std::vector<Bonus> bonuses;
         GameTextures textures;
+        int border_gap = 50;
         int lives = 3;
         float minutes = 0;
 
         void HandleInput(float dt);
         void ClampPlayerPosition();
+        void DeleteOutOfBorderProjectiles();
     public:
         Game(Rectangle InitBorder, Vector2 InitStartPoint);
         ~Game();

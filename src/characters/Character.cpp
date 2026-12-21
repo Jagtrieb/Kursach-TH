@@ -54,11 +54,18 @@ float Player::GetSpeed() const {
     return base_speed;
 }
 
+bool Player::TryShoot(){
+    if (reload_counter > 0.0f) return false;
+    reload_counter = shot_interval;
+    return true;
+}
+
 void Player::Focus(){is_focused = true;}
 void Player::UnFocus(){is_focused = false;}
 
 void Player::Update(float dt){
-
+    reload_counter -= dt;
+    if (reload_counter <= 0.0f) reload_counter = 0.0f;
 }
 
 //##################### ENEMY ##########################
@@ -72,11 +79,11 @@ int Enemy::GetHP() const{return hp;}
 void Enemy::SetMaxHP(int NewMaxHP){max_hp = NewMaxHP;}
 int Enemy::GetMaxHP() const{return max_hp;}
 
-void Enemy::TakeDamage(int amount){
-    hp -= amount;
-    if (hp <= 0){
-        hp = 0;
-    }
+void Enemy::BeingHit(){
+    // hp -= amount;
+    // if (hp <= 0){
+    //     hp = 0;
+    // }
 }
 
 bool Enemy::IsAlive() const{return hp > 0;}

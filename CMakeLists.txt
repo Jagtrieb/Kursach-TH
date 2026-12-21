@@ -10,6 +10,7 @@ find_package(raylib CONFIG REQUIRED)
 add_library(game_core STATIC
     src/Game.cpp
     src/characters/Character.cpp
+    src/projectiles/projectile.cpp
     src/figures/Figure.cpp
     src/figures/Clock.cpp
 )
