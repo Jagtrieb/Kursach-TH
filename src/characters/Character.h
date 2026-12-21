@@ -1,7 +1,7 @@
 #pragma once
 
 #include "raylib.h"
-#include "IDamageable.h"
+#include "../IDamageable.h"
 
 
 //##################### CHARACTER ##########################
