@@ -2,14 +2,16 @@
 #include "raylib.h"
 #include "characters/Character.h"
 #include "projectiles/projectile.h"
-// #include "figures/Clock.h"
+#include "FallingObject.h"
+#include "figures/Clock.h"
 #include <memory>
 #include <vector>
 
-class Bonus{};
-
 struct GameTextures{
-    Texture2D player;
+    Texture2D player{};
+    Texture2D basic_enemy{};
+    Texture2D shooter_enemy{};
+    Texture2D background{};
 
     void Load();
     void UnLoad();
@@ -17,21 +19,36 @@ struct GameTextures{
 
 class Game{
     private:
-        Rectangle game_border = {0.0f, 0.0f, 800.0f, 600.0f};
-        Vector2 start_point = {game_border.x + game_border.width / 2, game_border.height * 0.8f};
-        //Clock clock;
+        Rectangle game_border;
+        Vector2 start_point;
+        PlayerStats stats;
         Player player;
-        //std::vector<Enemy*> enemies;
+        Clock clock;
+        static constexpr double stage_duration = 30.0;
+        static constexpr double game_duration = 3 * stage_duration;
+        double elapsed = 0.0;
+        std::vector<std::unique_ptr<Enemy>> enemies;
         std::vector<std::unique_ptr<Projectile>> player_projectiles;
-        //std::vector<Bonus> bonuses;
+        std::vector<std::unique_ptr<Projectile>> enemy_projectiles;
+        std::vector<std::unique_ptr<FallingObject>> bonuses;
         GameTextures textures;
-        int border_gap = 50;
-        int lives = 3;
-        float minutes = 0;
+        float border_gap = 50.0f;
+        float spawn_counter = 0.0f;
+        int spawn_number = 0;
+        static constexpr int hit_penalty = 100;
 
         void HandleInput(float dt);
+        void PlayerShoot();
         void ClampPlayerPosition();
-        void DeleteOutOfBorderProjectiles();
+        int GetStage() const;
+        void SpawnEnemy();
+        void UpdateEnemies(float dt);
+        void HandleCollisions();
+        bool OutOfBorder(Vector2 pos) const;
+        void DropBonus(Vector2 pos);
+        void DrawBackground() const;
+        void DrawPanel();
+        void Restart();
     public:
         Game(Rectangle InitBorder, Vector2 InitStartPoint);
         ~Game();

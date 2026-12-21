@@ -3,5 +3,5 @@
 class IHittable {
 public:
     virtual ~IHittable() = default;
-    virtual void BeingHit() = 0;
+    virtual void BeingHit(int Value) = 0;
 };

@@ -1,41 +1,35 @@
 #pragma once
-#include "Figure.h"
-#include "IDamageable.h"
+#include "raylib.h"
 
-class Clock;
+class Player;
 
 //############### FALLING OBJECT ###############
-class FallingObject:public Point{
+class FallingObject{
     protected:
-        int radius;
-        float fall_speed;
-        float fall_y;
-        int spawn_y;
-
-        virtual void OnCollision(IDamageable& target) = 0;
-
+        Vector2 position;
+        float fall_speed = 105.0f;
+        float size = 20.0f;
+        Color color;
     public:
-        FallingObject(int InitX, int InitY, int InitRadius, float InitSpeed);
-        void Update(float dt, Clock& clock, int screenWidth, int screenHeight);
-        void Respawn(int screenWidth);
+        FallingObject(Vector2 InitPosition, Color InitColor);
+        virtual ~FallingObject() = default;
+        Rectangle GetBounds() const;
+        void Update(float dt);
+        void Draw() const;
+        virtual void OnCollision(Player& player) = 0;
 };
 
-//############### HAMMER ###############
-class Hammer:public FallingObject{
-    private:
-        void OnCollision(IDamageable& target) override;
-
+//############### SCORE PICKUP ###############
+class ScorePickup: public FallingObject{
     public:
-        using FallingObject::FallingObject;
-        void Draw() override;
+        static constexpr int value = 100;
+        ScorePickup(Vector2 InitPosition);
+        void OnCollision(Player& player) override;
 };
 
-//############### GEAR ###############
-class Gear:public FallingObject{
-    private:
-        void OnCollision(IDamageable& target) override;
-
+//############### POWER PICKUP ###############
+class PowerPickup: public FallingObject{
     public:
-        using FallingObject::FallingObject;
-        void Draw() override;
+        PowerPickup(Vector2 InitPosition);
+        void OnCollision(Player& player) override;
 };

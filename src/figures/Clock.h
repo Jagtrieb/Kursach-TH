@@ -33,11 +33,10 @@ class Clock:public Dial{
     private:
         ClockHand minuteHand;
         ClockHand hourHand;
-        int minutes;
 
     public:
-        Clock(Vector2 InitPosition, int InitRadius, int InitMinutes, Style InitStyle = {});
+        Clock(Vector2 InitPosition, int InitRadius, float InitMinutes, Style InitStyle = {});
         void Draw() override;
         void MoveTo(Vector2 NewPosition) override;
-        void UpdateHands();
+        void UpdateHands(float minutes);
 };

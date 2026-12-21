@@ -2,12 +2,14 @@
 #include "raylib.h"
 
 int main() {
-    constexpr int screenWidth = 800;
+    constexpr int screenWidth = 960;
     constexpr int screenHeight = 600;
+    constexpr float fieldWidth = 500.0f;
     InitWindow(screenWidth, screenHeight, "Clock");
     SetTargetFPS(60);
     {
-        Game game_cycle({0, 300, 500, 500}, {200, 530});
+        Rectangle field = {(screenWidth - fieldWidth) / 2, 0, fieldWidth, screenHeight};
+        Game game_cycle(field, {screenWidth / 2.0f, screenHeight - 70.0f});
 
         while (!WindowShouldClose()) {
             const float dt = GetFrameTime();

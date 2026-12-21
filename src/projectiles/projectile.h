@@ -7,7 +7,8 @@ class Projectile{
     protected:
         float base_speed;
         Vector2 position;
-        float damage;
+        Vector2 previous_position;
+        int hit_value = 1;
         int size;
         Style style;
         float direction;
@@ -22,6 +23,8 @@ class Projectile{
         int GetSize();
         void SetStyle(Style NewStyle);
         Style GetStyle() const;
+        void SetHitValue(int Value);
+        bool Hits(Vector2 Center, float Radius) const;
         void onHit(IHittable& obj);
         virtual void Move(float dt);
         virtual void Draw() = 0;
